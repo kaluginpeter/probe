@@ -267801,3 +267801,20 @@ var Solution = regexp.MustCompile("^(0|(10((0|11)(1|00))*(10|(0|11)01)|11)(01*0(
 #
 # 1 <= s.length <= 105
 # s consists only of lowercase English letters.
+
+# Go O(N) O(N) Stack String
+func resultingString(s string) string {
+    var output []byte = []byte{}
+    for _, ch := range s {
+        if len(output) == 0 {
+            output = append(output, byte(ch))
+        } else {
+            var x int = int(rune(output[len(output) - 1]) - 'a')
+            var y int = int(ch - 'a')
+            if (x + 1) % 26 == y || (y + 1) % 26 == x {
+                output = output[:len(output) - 1]
+            } else { output = append(output, byte(ch)) }
+        }
+    }
+    return string(output)
+}
