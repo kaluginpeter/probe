@@ -268056,3 +268056,42 @@ func SolvePuzzle(clues []int) [][]int {
 # starti != endi
 # No two pairs are exactly the same.
 # There exists a valid arrangement of pairs.
+
+2097. Valid Arrangement of Pairs
+# C++ O(V + E) O(V + E) EuilerPath Graph
+class Solution {
+public:
+    void visit(int& node, std::unordered_map<int, std::deque<int>>& adjList, std::vector<int>& path) {
+        while (!adjList[node].empty()) {
+            int nextNode = adjList[node].front();
+            adjList[node].pop_front();
+            visit(nextNode, adjList, path);
+        }
+        path.push_back(node);
+    }
+    vector<vector<int>> validArrangement(vector<vector<int>>& pairs) {
+        std::unordered_map<int, std::deque<int>> adjList;
+        std::unordered_map<int, int> inDegree, outDegree;
+        for (std::vector<int>& pair : pairs) {
+            int start = pair[0], end = pair[1];
+            adjList[start].push_back(end);
+            ++inDegree[end];
+            ++outDegree[start];
+        }
+        std::vector<int> path;
+        int startNode = pairs[0][0];
+        for (auto& node : outDegree) {
+            if (node.second - inDegree[node.first] == 1) {
+                startNode = node.first;
+                break;
+            }
+        }
+        visit(startNode, adjList, path);
+        std::vector<std::vector<int>> output;
+        int n = path.size();
+        for (int idx = n - 2; idx >= 0; --idx) {
+            output.push_back({path[idx + 1], path[idx]});
+        }
+        return output;
+    }
+};
