@@ -269990,3 +269990,6 @@ If you want to understand better the inner principles behind it, you might want 
 
 Regular ExpressionsAlgorithmsPuzzlesNumber Theory
 */
+package kata
+
+var MultipleOf3Regex = `^(0|1(01*0)*1)*$`
