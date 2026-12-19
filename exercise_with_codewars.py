@@ -269948,3 +269948,20 @@ public:
 # 1 <= words[i].length <= 20
 # 1 <= s.length <= 1000
 # words[i] and s consist of only lowercase English letters.
+
+# C++ O(N) O(1) TwoPointers
+class Solution {
+public:
+    bool isPrefixString(string s, vector<string>& words) {
+        size_t n = s.size(), i = 0;
+        for (std::string& w : words) {
+            if (w.size() > n - i) return false;
+            for (size_t ptr = 0; ptr < w.size(); ++ptr) {
+                if (s[i + ptr] != w[ptr]) return false;
+            }
+            i += w.size();
+            if (i == n) return true;
+        }
+        return false;
+    }
+};
