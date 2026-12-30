@@ -271014,3 +271014,28 @@ public:
 # 1 <= k <= arr.length <= 1000
 # 1 <= arr[i].length <= 5
 # arr[i] consists of lowercase English letters.
+
+# C++ O(N) O(D) HashMap
+class Solution {
+public:
+    string kthDistinct(vector<string>& arr, int k) {
+        std::unordered_map<std::string, int> hashmap;
+        for (std::string& s : arr) ++hashmap[s];
+        for (std::string& s : arr) {
+            if (hashmap[s] == 1) --k;
+            if (!k) return s;
+        }
+        return "";
+    }
+};
+
+# Go O(N) O(D) HashMap
+func kthDistinct(arr []string, k int) string {
+    var hashmap map[string]int = map[string]int{}
+    for _, s := range arr { hashmap[s]++ }
+    for _, s := range arr {
+        if hashmap[s] == 1 { k-- }
+        if k == 0 { return s }
+    }
+    return ""
+}
